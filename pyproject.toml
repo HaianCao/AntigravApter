@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "antigravapter"
+version = "0.1.0"
+description = "A local provider setup studio and launcher for Antigravity CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["protoverta==0.5.0"]
+authors = [{ name = "HaianCao", email = "caohaian2005@gmail.com" }]
+keywords = ["antigravity-cli", "google-antigravity", "agy", "llm", "launcher", "openrouter", "gateway"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Environment :: Console",
+    "Topic :: Software Development",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/HaianCao/AntigravApter"
+Documentation = "https://github.com/HaianCao/AntigravApter#readme"
+Repository = "https://github.com/HaianCao/AntigravApter"
+Issues = "https://github.com/HaianCao/AntigravApter/issues"
+Changelog = "https://github.com/HaianCao/AntigravApter/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "ruff==0.17.2", "mypy==2.4.0"]
+
+[project.scripts]
+agy-ca = "antigravapter.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/antigravapter"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/antigravapter/web_template.html" = "antigravapter/web_template.html"
+"assets/AntigravApter_black.png" = "antigravapter/assets/AntigravApter_black.png"
+"assets/AntigravApter_white.png" = "antigravapter/assets/AntigravApter_white.png"
+"assets/AntigravApter_black_icon.png" = "antigravapter/assets/AntigravApter_black_icon.png"
+"assets/AntigravApter_white_icon.png" = "antigravapter/assets/AntigravApter_white_icon.png"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/assets", "/tests", "/configs", "/scripts", "/pyproject.toml", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/antigravapter"]
+check_untyped_defs = true
+warn_unused_ignores = true
+show_error_codes = true
+
+[tool.ruff]
+# Formatter width; long literals that cannot wrap are left as written.
+line-length = 120
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
