@@ -54,6 +54,8 @@ def token_limits(provider: Provider, reported: dict) -> dict[str, int]:
         context = max(_CONTEXT_TOKENS, 2 * (output or 0))
     if output is None:
         output = max(1, min(reported.get("max_output_tokens") or _ANSWER_TOKENS, context // 4))
+    elif output >= context:  # Half leaves room for a conversation; none would be left otherwise.
+        output = max(1, context // 2)
     return {"maxTokens": max(1, context - output), "maxOutputTokens": output}
 
 

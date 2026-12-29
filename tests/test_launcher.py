@@ -11,7 +11,7 @@ from antigravapter import launcher
 from antigravapter.config import Config, Provider
 from antigravapter.credentials import store_token
 from antigravapter.errors import AntigravError
-from antigravapter.launcher import build_invocation, create_gateway, launch, preflight
+from antigravapter.launcher import build_invocation, create_gateway, launch, preflight, token_limits
 
 LOCAL = {"gateway_url": "http://127.0.0.1:8765", "gateway_token": "local"}
 
@@ -201,3 +201,10 @@ def test_a_cli_that_cannot_start_is_reported(tmp_path, monkeypatch):
     monkeypatch.setattr(launcher.subprocess, "run", run)
     with pytest.raises(AntigravError, match="blocked by policy"):
         launch(config, provider, "m", "default", [])
+
+
+def test_an_answer_limit_above_the_context_leaves_room_for_the_conversation(tmp_path):
+    _, provider = session(tmp_path)
+    provider.model_limits = {"max_output_tokens": 200_000}
+    limits = token_limits(provider, {"context_window_tokens": 100_000})
+    assert limits == {"maxTokens": 50_000, "maxOutputTokens": 50_000}
