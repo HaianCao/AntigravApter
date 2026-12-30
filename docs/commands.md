@@ -25,6 +25,8 @@ The session uses one model, and so do its subagents. To use another one, leave t
 
 :::{note}
 Use `agy-ca continue` or `agy-ca resume` instead of `agy --continue` or `agy --conversation`, or the conversation continues without your provider. Inside a session, `/resume` lists earlier conversations.
+
+The `/model` menu also lists Antigravity's own Gemini models. In a session started with `agy-ca`, choosing one changes only the name shown: your provider and model still answer. To use another model, leave the session and run `agy-ca run -m MODEL`.
 :::
 
 ## Checking a provider: `doctor`
