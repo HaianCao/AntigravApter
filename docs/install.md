@@ -87,7 +87,7 @@ curl -fsSL https://raw.githubusercontent.com/HaianCao/AntigravApter/main/scripts
 |---|---|
 | `--non-interactive` | Never prompt; use defaults. |
 | `--skip-cli-install` | Do not install the official Antigravity CLI. |
-| `--no-path-changes` | Do not add `~/.local/bin` to your shell profile. |
+| `--no-path-changes` | Do not add `~/.local/bin` to your shell profile. Antigravity's own installer may still add it; use `--skip-cli-install` to avoid that. |
 | `--protoverta-wheel PATH` | Install a local Protoverta wheel instead of the pinned release (for development). |
 | `--source-branch NAME` | Install from another branch (default `main`). |
 

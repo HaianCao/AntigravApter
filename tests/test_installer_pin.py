@@ -41,3 +41,9 @@ def test_shell_installer_matches_the_windows_installer():
     assert sh("PROTOVERTA_VERSION") == ps("protovertaVersion")
     assert sh("PROTOVERTA_SHA256") == ps("protovertaSha256")
     assert "archive/refs/tags/v$ADAPTER_VERSION.tar.gz" in shell
+
+
+def test_no_path_changes_also_applies_to_the_official_installer():
+    installer = (ROOT / "scripts" / "install.ps1").read_text(encoding="utf-8")
+    assert "if ($NoPathChanges) { '--skip-path'; '--skip-aliases' }" in installer
+    assert "-File $officialScript @setupOptions" in installer

@@ -76,7 +76,8 @@ function Install-Antigravity {
     $officialScript = Join-Path ([IO.Path]::GetTempPath()) ("antigravity-official-{0}.ps1" -f [guid]::NewGuid())
     try {
         Invoke-WebRequest -UseBasicParsing -Uri 'https://antigravity.google/cli/install.ps1' -OutFile $officialScript
-        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $officialScript | Out-Host
+        $setupOptions = @(if ($NoPathChanges) { '--skip-path'; '--skip-aliases' })
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $officialScript @setupOptions | Out-Host
         if ($LASTEXITCODE -ne 0) { throw 'The official Antigravity CLI installer failed. Install it yourself, then rerun with -SkipAntigravityInstall.' }
     }
     finally { Remove-Item -LiteralPath $officialScript -Force -ErrorAction SilentlyContinue }
